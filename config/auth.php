@@ -23,7 +23,10 @@ function require_role(string ...$roles): void
     }
 }
 
-function e(?string $s): string { return htmlspecialchars($s ?? '', ENT_QUOTES, 'UTF-8'); }
+function e(mixed $value): string
+{
+    return htmlspecialchars(is_scalar($value) ? (string) $value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
 
 function csrf_field(): string
 {
@@ -33,8 +36,13 @@ function csrf_field(): string
 
 function view(string $name, array $data = []): void
 {
-    extract($data);
-    require __DIR__ . '/../app/views/auth/header.php';
-    require __DIR__ . "/../app/views/auth/$name.php";
-    echo '</main></body></html>';
+    $viewFile = __DIR__ . '/../app/views/' . $name . '.php';
+    if (!is_file($viewFile)) {
+        throw new RuntimeException('Không tìm thấy giao diện được yêu cầu.');
+    }
+
+    extract($data, EXTR_SKIP);
+    require __DIR__ . '/../app/views/layout/header.php';
+    require $viewFile;
+    require __DIR__ . '/../app/views/layout/footer.php';
 }

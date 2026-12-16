@@ -1,0 +1,1 @@
+<section class="container page-section error-page"><span class="eyebrow">404</span><h1>Không tìm thấy phòng</h1><p>Tin có thể đã bị gỡ hoặc không còn hiển thị.</p><a class="button" href="index.php?r=rooms">Quay lại danh sách</a></section>

@@ -1,0 +1,1 @@
+<section class="container page-section error-page"><span class="eyebrow">Không thể hoàn tất thao tác</span><h1>Phòng chưa được xóa</h1><p><?= e($message ?? 'Đã xảy ra lỗi khi xử lý yêu cầu.') ?></p><a class="button" href="index.php?r=landlord-rooms">Quay lại quản lý phòng</a></section>
