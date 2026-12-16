@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /vendor/
 /.env
 .env
@@ -5,3 +6,6 @@
 !/storage/logs/.gitkeep
 /public/uploads/*
 !/public/uploads/.gitkeep
+=======
+phpunit*.phar
+>>>>>>> b7471ce (Them database, dang nhap, phan quyen va unit test)
